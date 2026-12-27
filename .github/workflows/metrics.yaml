@@ -10,7 +10,9 @@ jobs:
   github-metrics:
     runs-on: ubuntu-latest
     steps:
-      - uses: JavierSegoviaCordoba/actions/github/metrics@main
+      # The id makes metrics pull its official image instead of building one
+      - id: lowlighter_metrics
+        uses: JavierSegoviaCordoba/actions/github/metrics@main
         with:
           # Your GitHub token
           token: ${{ secrets.METRICS_TOKEN }}
